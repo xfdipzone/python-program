@@ -134,6 +134,10 @@
   </details>
   </div>
 
+- [基于 Animagine XL 3.1 实现根据参考图与自然语言文本生成动漫图像](./Animagine-XL-3.1/animagine_xl_3.1_text_to_image_with_reference.py)
+
+  基于 Animagine XL 3.1 模型，实现根据参考图与自然语言文本生成动漫图像
+
 ---
 
 ## NetaYume-Lumina-Image
