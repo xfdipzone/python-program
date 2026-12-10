@@ -138,6 +138,21 @@
 
   基于 Animagine XL 3.1 模型，实现根据参考图与自然语言文本生成动漫图像
 
+  <div style="margin-bottom: 14px;">
+  <details>
+  <summary>点击展开查看</summary>
+  <pre>
+  Prompt:
+  以参考照片为基础，创作精致、高细节的日系动漫风格插画。
+  忠实还原原图人物的面容特征、表情及神态，眼睛清澈有神，面部细节丰富，肌肤质感细腻，保持自然协调的五官比例。
+  </pre>
+  <p>参考图</p>
+  <img src="./data/reference.jpg" width="500" />
+  <p>生成图</p>
+  <img src="./data/generated/animagine-xl-3.1_with_reference.jpg" width="500" />
+  </details>
+  </div>
+
 ---
 
 ## NetaYume-Lumina-Image
