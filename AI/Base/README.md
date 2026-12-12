@@ -47,3 +47,7 @@
 - [AI 产品数据生成器](./product_data_generator.py)
 
   让 AI 根据需求，生成产品数据用于测试
+
+- [AI 解析魔方信息](./rubiks_cube_recognizer.py)
+
+  将魔方图片提交给 AI，AI 识别魔方并解析，返回 JSON 结构的信息
