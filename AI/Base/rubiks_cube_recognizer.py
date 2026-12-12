@@ -21,8 +21,8 @@ COMPLETION_MODEL = userdata.get("AI_DEFAULT_MODEL")
 # 魔方图片路径
 image_path = "data/cube.jpg"
 
-# 提示词
-prompt = """
+# 系统提示词
+SYSTEM_PROMPT = """
 你是一套专业的魔方贴纸颜色识别系统。
 
 **任务：**
@@ -141,15 +141,22 @@ def upload_image(image_path: str, expires_seconds: int = 3600) -> str:
 
 
 # 调用 AI 解析魔方
-def get_response(prompt, file_id):
+# :param file_id (str): 上传到 DeepSeek Files API 的 file_id
+# :return: AI 解析的信息 (JSON)
+def get_response(file_id: str) -> str:
     try:
         completions = client.chat.completions.create(
             model=COMPLETION_MODEL,
             messages=[
                 {
+                    "role": "system",
+                    "content": [
+                        {"type": "text", "text": SYSTEM_PROMPT},
+                    ],
+                },
+                {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": prompt},
                         {"type": "file", "file_id": file_id}
                     ],
                 }
@@ -183,4 +190,4 @@ except RuntimeError as e:
     raise e
 
 # 调用 AI 解析魔方
-print(get_response(prompt, file_id))
+print(get_response(file_id))
