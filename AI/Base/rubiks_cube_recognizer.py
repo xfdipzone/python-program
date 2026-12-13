@@ -18,9 +18,6 @@ client = OpenAI(
 
 COMPLETION_MODEL = userdata.get("AI_DEFAULT_MODEL")
 
-# 魔方图片路径
-image_path = "data/cube.jpg"
-
 # 系统提示词
 SYSTEM_PROMPT = """
 你是一套专业的魔方贴纸颜色识别系统。
@@ -110,6 +107,9 @@ valid: boolean true/false 表示是否能解析出魔方颜色
 请根据实际图片独立识别并返回结果。
 """
 
+# 魔方图片路径
+image_path = "data/cube.jpg"
+
 
 # 上传本地图片到 DeepSeek Files API，返回 file_id
 # :param image_path (str): 本地图片文件路径（相对或绝对路径）
@@ -138,6 +138,17 @@ def upload_image(image_path: str, expires_seconds: int = 3600) -> str:
 
     except Exception as e:
         raise RuntimeError(f"上传图片失败: {image_path}") from e
+
+
+# 根据 file_id 删除已上传到 DeepSeek Files API 的文件
+# :param file_id (str): 上传接口返回的 file_id (如 "file-api-xxxxxxxx")
+# :return: 删除成功返回 True
+def delete_image(file_id: str) -> bool:
+    try:
+        response = client.files.delete(file_id)
+        return response.deleted
+    except Exception as e:
+        raise RuntimeError(f"删除文件失败: {file_id}") from e
 
 
 # 调用 AI 解析魔方
@@ -191,3 +202,13 @@ except RuntimeError as e:
 
 # 调用 AI 解析魔方
 print(get_response(file_id))
+
+# 删除临时图片
+try:
+    is_deleted = delete_image(file_id)
+    if is_deleted == True:
+        print(f"\nfile_id: {file_id} deleted.\n")
+    else:
+        print(f"\file_id: {file_id} delete fail.\n")
+except RuntimeError as e:
+    raise e
