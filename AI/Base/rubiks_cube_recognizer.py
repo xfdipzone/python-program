@@ -212,3 +212,18 @@ try:
         print(f"\file_id: {file_id} delete fail.\n")
 except RuntimeError as e:
     raise e
+
+"""
+{
+    "cube": "3x3",
+    "center": "G",
+    "grid": [
+        ["B", "W", "O"],
+        ["W", "G", "R"],
+        ["Y", "B", "W"]
+    ],
+    "unknown_count": 0,
+    "confidence": 0.95,
+    "valid": true
+}
+"""
