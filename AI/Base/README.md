@@ -51,3 +51,28 @@
 - [AI 解析魔方信息](./rubiks_cube_recognizer.py)
 
   将魔方图片提交给 AI，AI 识别魔方并解析，返回 JSON 结构的信息
+
+  <div style="margin-bottom: 14px;">
+  <details>
+  <summary>点击展开查看</summary>
+  <p>魔方图片</p>
+  <img src="./data/cube.jpg" />
+  <p>解析结果</p>
+
+  ```json
+  {
+    "cube": "3x3",
+    "center": "G",
+    "grid": [
+        ["B", "W", "O"],
+        ["W", "G", "R"],
+        ["Y", "B", "W"]
+    ],
+    "unknown_count": 0,
+    "confidence": 0.95,
+    "valid": true
+  }
+  ```
+
+  </details>
+  </div>
